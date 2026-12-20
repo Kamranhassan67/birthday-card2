@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Aftab Bhai</title>
+<meta name="claude:search" content="An animated birthday greeting card in three steps: tap a beating heart, open a surprise gift, then see a birthday wish with confetti, balloons and a typed message. Also known as an e-card or digital birthday card.">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Poppins',sans-serif;background:radial-gradient(circle at 50% 120%,#3b1c6e,#140b2e 60%,#0a0618);color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.stars{position:fixed;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 20%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff8,transparent),radial-gradient(2px 2px at 85% 60%,#fff8,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff8,transparent);animation:twinkle 4s infinite alternate}
+@keyframes twinkle{to{opacity:.35}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+.card{display:none;position:relative;z-index:2;width:min(92vw,500px);padding:38px 26px 34px;text-align:center;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card.active{display:block;animation:enter .7s cubic-bezier(.3,1.4,.5,1)}
+.card.leave{display:block;animation:leave .45s forwards}
+@keyframes enter{from{opacity:0;transform:scale(.6) rotateY(80deg)}to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:scale(1.3) rotate(4deg)}}
+
+h2{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(24px,6vw,32px);color:#ffd9a0;margin-bottom:6px}
+.hint{font-weight:300;font-size:15px;color:#e8dcff;margin-top:14px}
+
+/* Step 1: heart */
+.heart{width:170px;height:170px;margin:14px auto 0;cursor:pointer;animation:beat 1.2s infinite;filter:drop-shadow(0 0 22px rgba(255,70,130,.7));border:0;background:none;display:block}
+.heart:hover{animation-duration:.6s}
+.heart:focus-visible{outline:3px solid #ffd36e;outline-offset:8px;border-radius:50%}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+
+/* Step 2: surprise */
+.gift{font-size:84px;display:inline-block;animation:wiggle 1.4s infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}}
+button.cta{margin-top:22px;border:0;cursor:pointer;font:600 16px 'Poppins',sans-serif;color:#2a1250;padding:14px 32px;border-radius:50px;background:linear-gradient(90deg,#ffd36e,#ff9ad5);box-shadow:0 8px 24px rgba(255,154,213,.4);transition:transform .2s}
+button.cta:hover{transform:scale(1.08)}
+button.cta:active{transform:scale(.95)}
+
+/* Step 3: wish */
+.cake{font-size:60px;display:inline-block;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-14px) rotate(6deg)}}
+.wish{font-family:'Pacifico',cursive;font-size:clamp(26px,7vw,36px);color:#ffd9a0;margin-top:6px;line-height:1.3}
+.name{font-family:'Pacifico',cursive;font-size:clamp(46px,13vw,78px);line-height:1.2;background:linear-gradient(90deg,#ff6ec4,#ffd36e,#6ee7ff,#ff6ec4);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 16px rgba(255,150,220,.45))}
+@keyframes shine{to{background-position:300% 0}}
+.name span{display:inline-block;opacity:0;transform:translateY(30px) scale(.6);animation:pop .6s forwards cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{to{opacity:1;transform:none}}
+.line{height:2px;width:70%;margin:16px auto;background:linear-gradient(90deg,transparent,#ffd36e,transparent)}
+.quote{min-height:120px;font-weight:300;font-size:clamp(15px,4vw,17px);line-height:1.8;color:#f1e9ff}
+.quote::after{content:'|';margin-left:2px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.sign{margin-top:8px;font-size:14px;color:#ffc2ea;opacity:0;transition:opacity 1s}
+.sign.show{opacity:1}
+
+.balloon{position:fixed;bottom:-120px;z-index:1;width:46px;height:58px;border-radius:50% 50% 48% 48%;opacity:.85;animation:rise linear forwards}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:50px;background:#fff6}
+@keyframes rise{to{transform:translateY(-130vh) translateX(var(--dx))}}
+.float{position:fixed;z-index:4;pointer-events:none;font-size:24px;animation:up 1.6s forwards}
+@keyframes up{to{transform:translate(var(--dx),-180px) scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<canvas id="fx"></canvas>
+
+<!-- Card 1: Heart -->
+<section class="card active" id="c1">
+  <h2>Aftab bhai ke liye 💌</h2>
+  <button class="heart" id="heartBtn" aria-label="Dil par click karein">
+    <svg viewBox="0 0 100 90" width="100%" height="100%">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb8"/><stop offset="1" stop-color="#e0245e"/></linearGradient></defs>
+      <path d="M50 85C20 62 4 46 4 27 4 14 14 5 27 5c9 0 17 5 23 13C56 10 64 5 73 5c13 0 23 9 23 22 0 19-16 35-46 58z" fill="url(#g)"/>
+      <ellipse cx="28" cy="25" rx="8" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 28 25)"/>
+    </svg>
+  </button>
+  <p class="hint">Dil par click karein ✨</p>
+</section>
+
+<!-- Card 2: Surprise -->
+<section class="card" id="c2">
+  <div class="gift">🎁</div>
+  <h2>Aapke liye aik surprise hai!</h2>
+  <p class="hint">Neeche button dabayein</p>
+  <button class="cta" id="surpriseBtn">🎉 Surprise!</button>
+</section>
+
+<!-- Card 3: Wish -->
+<section class="card" id="c3">
+  <div class="cake">🎂</div>
+  <div class="wish">Wish you Happy Birthday</div>
+  <div class="name" id="name"></div>
+  <div class="line"></div>
+  <p class="quote" id="quote"></p>
+  <p class="sign" id="sign">— Aapka dost Kamran Hassan 💛</p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#ff6ec4','#ffd36e','#6ee7ff','#9d7bff','#7dffb2'];
+
+function go(from,to,after){
+  from.classList.remove('active');from.classList.add('leave');
+  setTimeout(()=>{from.classList.remove('leave');from.style.display='none';to.classList.add('active');after&&after();},450);
+}
+
+/* confetti */
+const c=$('fx'),x=c.getContext('2d');
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+let bits=[];
+function burst(n=150){
+  for(let k=0;k<n;k++)bits.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*17,vy:Math.random()*-15-3,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,col:colors[Math.floor(Math.random()*colors.length)],life:190});
+}
+(function loop(){
+  x.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(p=>p.life>0);
+  bits.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.min(1,p.life/40);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
+  requestAnimationFrame(loop);
+})();
+
+/* small hearts flying up from heart click */
+function hearts(){
+  const r=$('heartBtn').getBoundingClientRect();
+  for(let i=0;i<14;i++){
+    const h=document.createElement('div');
+    h.className='float';h.textContent=['💖','💗','💕','✨'][i%4];
+    h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.top+r.height/2)+'px';
+    h.style.setProperty('--dx',(Math.random()*240-120)+'px');
+    h.style.animationDelay=(i*0.03)+'s';
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1900);
+  }
+}
+
+/* balloons */
+function balloon(){
+  const b=document.createElement('div');b.className='balloon';
+  b.style.left=Math.random()*100+'vw';
+  b.style.background=colors[Math.floor(Math.random()*colors.length)];
+  b.style.setProperty('--dx',(Math.random()*80-40)+'px');
+  const d=7+Math.random()*6;b.style.animationDuration=d+'s';
+  document.body.appendChild(b);setTimeout(()=>b.remove(),d*1000);
+}
+
+/* step 3 content */
+function showWish(){
+  "Aftab Bhai".split('').forEach((ch,i)=>{
+    const s=document.createElement('span');
+    s.innerHTML=ch===' '?'&nbsp;':ch;
+    s.style.animationDelay=(0.2+i*0.12)+'s';
+    $('name').appendChild(s);
+  });
+  const text="Aftab bhai, jis tarah suraj sab ke liye roshni laata hai, aap bhi apni muskurahat se sab ki zindagi roshan karte hain. Allah aapko hamesha khush, kamyab aur salamat rakhe. Ye saal aapke liye khushiyon ka saal ho! 🌟";
+  let i=0;
+  (function type(){
+    if(i<text.length){$('quote').textContent=text.slice(0,++i);setTimeout(type,45);}
+    else $('sign').classList.add('show');
+  })();
+  setInterval(balloon,800);
+}
+
+$('heartBtn').addEventListener('click',()=>{hearts();setTimeout(()=>go($('c1'),$('c2')),700);},{once:true});
+$('surpriseBtn').addEventListener('click',()=>{burst();go($('c2'),$('c3'),()=>{burst(120);showWish();});},{once:true});
+</script>
+</body>
+</html>
